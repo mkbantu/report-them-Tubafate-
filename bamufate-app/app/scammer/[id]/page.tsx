@@ -6,11 +6,12 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import type { RiskLevel } from "@/lib/riskScore";
 
-export default async function ScammerProfilePage({ params }: { params: { id: string } }) {
+export default async function ScammerProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   let scammer;
   try {
     scammer = await prisma.scammer.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: {
         posts: {
           where: { status: "published" },
