@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "feed": "Public Feed",
+    "report": "Report a Scammer",
+    "search": "Search",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Bamufate",
+    "subtitle": "Be careful — Report a scammer to protect others in Rwanda",
+    "reportButton": "Report a Scammer",
+    "feedButton": "View Feed"
+  },
+  "feed": {
+    "title": "Public Feed",
+    "noResults": "No results found",
+    "reports": "reports",
+    "verified": "Verified",
+    "pending": "Pending",
+    "viewPost": "View full post"
+  },
+  "report": {
+    "title": "Report a Scammer",
+    "subtitle": "Your identity is fully protected. You will never be identified.",
+    "yourName": "Your Name (Optional)",
+    "yourNamePlaceholder": "Enter your name or leave blank to stay anonymous",
+    "scammerName": "Scammer's Name",
+    "scammerNamePlaceholder": "Full name or alias they used",
+    "platform": "Platform Used",
+    "contactInfo": "Phone or Social Media Contact",
+    "contactInfoPlaceholder": "Phone number or profile URL/handle",
+    "scamType": "Type of Scam",
+    "description": "What Happened (describe in detail)",
+    "descriptionPlaceholder": "Describe exactly what happened...",
+    "evidence": "Evidence (screenshot / PDF)",
+    "evidenceHint": "JPG, PNG or PDF, max 5MB",
+    "incidentDate": "Date of Incident",
+    "province": "Province",
+    "submit": "Submit Report",
+    "submitting": "Submitting...",
+    "successTitle": "Report Submitted!",
+    "successMessage": "Your report has been received. A moderator will review it shortly. Thank you for helping protect Rwanda.",
+    "anonymous": "Anonymous report",
+    "privacyNote": "Your identity is fully protected. The scammer will never see your name or any details about you."
+  },
+  "scamTypes": {
+    "financial_fraud": "Financial Fraud",
+    "romance": "Romance Scam",
+    "fake_job": "Fake Job Offer",
+    "fake_business": "Fake Business",
+    "impersonation": "Impersonation",
+    "other": "Other"
+  },
+  "platforms": {
+    "WhatsApp": "WhatsApp",
+    "Facebook": "Facebook",
+    "Instagram": "Instagram",
+    "X": "X (Twitter)",
+    "TikTok": "TikTok",
+    "Phone": "Phone",
+    "Other": "Other"
+  },
+  "provinces": {
+    "Kigali": "Kigali City",
+    "Northern": "Northern Province",
+    "Southern": "Southern Province",
+    "Eastern": "Eastern Province",
+    "Western": "Western Province"
+  },
+  "riskLevel": {
+    "low": "Risk: Low",
+    "medium": "Risk: Medium",
+    "high": "Risk: High",
+    "critical": "Risk: Critical"
+  },
+  "testimony": {
+    "title": "This Happened to Me Too",
+    "subtitle": "If this scammer also targeted you, add your experience to this post",
+    "button": "This happened to me too",
+    "count": "people report the same scammer"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong. Please try again.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "by": "by",
+    "on": "on"
+  }
+}
