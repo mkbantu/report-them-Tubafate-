@@ -3,134 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAMUFATE — Witonde / Be Careful</title>
-
-  <!-- External stylesheet — all styles live in css/style.css -->
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Rwanda scam course</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/feed.css" />
 </head>
 
 <body>
 
-  <!-- ══════════════════════════════════════════════════════
-       NAVBAR
-       ══════════════════════════════════════════════════════ -->
+  <!-- NAVBAR -->
   <nav>
     <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Witonde</a>
 
-      <!-- Logo -->
-      <a href="index.html" class="nav-logo">BAMUFATE</a>
-
-      <!-- Desktop links -->
       <div class="nav-links" id="navLinks">
-        <a href="feed.html" id="navFeed">Amakuru rusange</a>
+        <a href="index.html" class="nav-active" id="navFeed">Amakuru rusange</a>
         <a href="report.html" id="navReport">Tanga raporo</a>
         <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
         <a href="report.html" class="btn-report-nav" id="navReportBtn">Tanga raporo</a>
       </div>
 
-      <!-- Mobile hamburger -->
       <button class="menu-toggle" onclick="toggleMenu()">☰</button>
     </div>
   </nav>
 
 
-  <!-- ══════════════════════════════════════════════════════
-       HERO
-       ══════════════════════════════════════════════════════ -->
-  <section class="hero">
-    <h1>BAMUFATE</h1>
-    <p class="subtitle">Witonde — Be Careful</p>
-    <p class="description">
-      Tanga raporo y'umunyerere kugirango urinde abandi mu Rwanda.
-      <br>
-      <span>Report a scammer to protect others in Rwanda.</span>
-    </p>
-    <div class="hero-buttons">
-      <a href="report.html" class="btn-primary">Tanga raporo / Report a Scammer</a>
-      <a href="feed.html" class="btn-secondary">Reba amakuru / View Feed</a>
+  <!-- FEED HEADER -->
+  <div class="feed-header">
+    <div class="feed-header-inner">
+      <div>
+        <h1 class="feed-title" id="feedTitle">Amakuru rusange</h1>
+        <p class="feed-subtitle" id="feedSubtitle">Raporo zemejwe n'abakozi bacu</p>
+      </div>
+      <a href="report.html" class="btn-primary" id="feedReportBtn">+ Tanga raporo</a>
     </div>
-  </section>
+  </div>
 
 
-  <!-- ══════════════════════════════════════════════════════
-       STATS BAR
-       ══════════════════════════════════════════════════════ -->
-  <section class="stats-bar">
-    <div class="stats-grid">
-      <div>
-        <div class="stat-number" id="statReports">0</div>
-        <div class="stat-label">Verified Reports / Raporo zemejwe</div>
+  <!-- SEARCH & FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Shakisha izina, telefoni… / Search name, phone…"
+          oninput="onSearch()"
+        />
       </div>
-      <div>
-        <div class="stat-number" id="statScammers">0</div>
-        <div class="stat-label">Scammers Reported / Abanyerere bavuzwe</div>
-      </div>
-      <div>
-        <div class="stat-number" id="statProvinces">5</div>
-        <div class="stat-label">Provinces Covered / Intara zirinzwe</div>
-      </div>
+
+      <select class="filter-select" id="categoryFilter" onchange="onSearch()">
+        <option value="">Ubwoko bwose / All types</option>
+        <option value="mobile_money">Mobile Money</option>
+        <option value="romance">Romance Scam</option>
+        <option value="job">Fake Job</option>
+        <option value="land">Land Fraud</option>
+        <option value="other">Other / Ikindi</option>
+      </select>
+
+      <select class="filter-select" id="sortFilter" onchange="onSearch()">
+        <option value="newest">Iya vuba / Newest</option>
+        <option value="oldest">Iya kera / Oldest</option>
+        <option value="testimonies">Testimonies</option>
+      </select>
     </div>
-  </section>
+  </div>
 
 
-  <!-- ══════════════════════════════════════════════════════
-       HOW IT WORKS
-       ══════════════════════════════════════════════════════ -->
-  <section class="how-section">
-    <h2>Uko bikorwa / How It Works</h2>
-    <p class="steps-subtitle">Intera 4 gusa — Just 4 steps</p>
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stats-strip-inner">
+      <span id="stripTotal">— raporo</span>
+      <span class="strip-dot">·</span>
+      <span id="stripScammers">— abanyerere</span>
+      <span class="strip-dot">·</span>
+      <span>Intara 5 / 5 Provinces</span>
+    </div>
+  </div>
 
-    <div class="steps-grid">
 
-      <!-- Step 1 -->
-      <div class="step-card">
-        <div class="step-num blue">1</div>
-        <div class="step-icon">📝</div>
-        <p class="step-title">Submit your story</p>
-        <p class="step-title-rw">Tanga inkuru yawe</p>
-      </div>
+  <!-- FEED GRID -->
+  <main class="feed-main">
+    <div class="feed-grid" id="feedGrid">
 
-      <!-- Step 2 -->
-      <div class="step-card">
-        <div class="step-num yellow">2</div>
-        <div class="step-icon">🔍</div>
-        <p class="step-title">Auto safety check</p>
-        <p class="step-title-rw">Kugenzurwa bwite</p>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="step-card">
-        <div class="step-num green">3</div>
-        <div class="step-icon">✅</div>
-        <p class="step-title">Moderator reviews</p>
-        <p class="step-title-rw">Umugenzuzi asubiraho</p>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="step-card">
-        <div class="step-num purple">4</div>
-        <div class="step-icon">📢</div>
-        <p class="step-title">Post goes live</p>
-        <p class="step-title-rw">Amakuru aragaragara</p>
-      </div>
+      <!-- skeleton cards shown while loading -->
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
 
     </div>
-  </section>
+
+    <!-- empty state -->
+    <div class="empty-state hidden" id="emptyState">
+      <div class="empty-icon">📭</div>
+      <p class="empty-title" id="emptyTitle">Nta raporo zibonetse</p>
+      <p class="empty-sub" id="emptySub">Nta na imwe ihuye n'ipimo wakoze.</p>
+    </div>
+
+    <!-- load more -->
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+      <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">
+        Reba ibindi / Load more
+      </button>
+    </div>
+  </main>
 
 
-  <!-- ══════════════════════════════════════════════════════
-       PRIVACY BANNER
-       ══════════════════════════════════════════════════════ -->
-  <section class="privacy-banner">
-    <div class="lock-icon">🔒</div>
-    <h3>Ubwirasi bwawe bwarinzwe — Your identity is protected</h3>
-    <p>The scammer will never know who reported them. Anonymous reporting is fully supported.</p>
-  </section>
-
-
-  <!-- ══════════════════════════════════════════════════════
-       FOOTER
-       ══════════════════════════════════════════════════════ -->
+  <!-- FOOTER -->
   <footer>
     <div class="footer-logo">BAMUFATE</div>
     <p>Witonde — Protecting Rwanda from scammers, one report at a time.</p>
@@ -138,8 +121,6 @@
   </footer>
 
 
-  <!-- External script — all JavaScript lives in js/home.js -->
-  <script src="js/home.js"></script>
-
+  <script src="js/feed.js"></script>
 </body>
 </html>
