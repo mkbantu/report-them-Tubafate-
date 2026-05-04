@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Witonde</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    /* ── ADMIN LAYOUT ──────────────────────────────────────── */
+    body { background: #f1f5f9; }
+
+    .admin-wrap { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+    /* ── LOGIN SCREEN ──────────────────────────────────────── */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .login-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .login-logo { font-size: 2rem; font-weight: 800; color: #1A3C6E; margin-bottom: 0.25rem; }
+    .login-sub  { font-size: 0.85rem; color: #94a3b8; margin-bottom: 2rem; }
+
+    .login-card label {
+      display: block; text-align: left;
+      font-size: 0.8rem; font-weight: 600; color: #475569;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-card input[type="password"] {
+      width: 100%; padding: 0.65rem 0.875rem;
+      border: 1.5px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.9rem; outline: none; margin-bottom: 1rem;
+      background: #f8fafc;
+    }
+
+    .login-card input[type="password"]:focus {
+      border-color: #1A3C6E; background: white;
+    }
+
+    .btn-login {
+      width: 100%; background: #1A3C6E; color: white;
+      border: none; padding: 0.75rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+
+    .btn-login:hover { background: #15305a; }
+
+    .login-error {
+      margin-top: 0.75rem; color: #dc2626;
+      font-size: 0.8rem; display: none;
+    }
+
+    /* ── TABS ──────────────────────────────────────────────── */
+    .admin-tabs {
+      display: flex; gap: 0.25rem;
+      background: white; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 0.25rem;
+      margin-bottom: 1.5rem; flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.25rem; border: none; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      background: transparent; color: #64748b;
+      transition: background 0.15s, color 0.15s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    .tab-btn:hover { background: #f1f5f9; color: #1A3C6E; }
+
+    .tab-btn.active {
+      background: #1A3C6E; color: white;
+    }
+
+    .badge {
+      background: #dc2626; color: white;
+      font-size: 0.65rem; font-weight: 700;
+      padding: 0.1rem 0.4rem; border-radius: 999px;
+      min-width: 18px; text-align: center;
+    }
+
+    .tab-btn.active .badge { background: rgba(255,255,255,0.25); }
+
+    /* ── TAB CONTENT ───────────────────────────────────────── */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── CARDS & SECTIONS ─────────────────────────────────── */
+    .admin-card {
+      background: white; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      margin-bottom: 1.25rem;
+    }
+
+    .admin-card h2 {
+      font-size: 1rem; font-weight: 700; color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+
+    .admin-card .card-sub {
+      font-size: 0.8rem; color: #94a3b8; margin-bottom: 1.25rem;
+    }
+
+    /* ── STATS GRID ────────────────────────────────────────── */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: white; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-card .stat-num {
+      font-size: 2rem; font-weight: 800; color: #1A3C6E;
+    }
+
+    .stat-card .stat-lbl {
+      font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;
+    }
+
+    .stat-card.pending .stat-num { color: #d97706; }
+    .stat-card.approved .stat-num { color: #16a34a; }
+    .stat-card.rejected .stat-num { color: #dc2626; }
+
+    /* ── REPORT TABLE ──────────────────────────────────────── */
+    .report-table-wrap {
+      overflow-x: auto;
+    }
+
+    .report-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem;
+    }
+
+    .report-table th {
+      text-align: left; padding: 0.625rem 0.75rem;
+      font-size: 0.75rem; font-weight: 700; color: #64748b;
+      border-bottom: 2px solid #e2e8f0; white-space: nowrap;
+    }
+
+    .report-table td {
+      padding: 0.75rem; border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .report-table tr:hover td { background: #f8fafc; }
+
+    .td-name { font-weight: 600; color: #1e293b; }
+    .td-phone { font-size: 0.8rem; color: #64748b; }
+
+    .status-pill {
+      display: inline-block; padding: 0.2rem 0.6rem;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    }
+
+    .status-pending  { background: #fef3c7; color: #92400e; }
+    .status-approved { background: #dcfce7; color: #166534; }
+    .status-rejected { background: #fee2e2; color: #991b1b; }
+
+    .cat-pill {
+      display: inline-block; padding: 0.2rem 0.5rem;
+      border-radius: 6px; font-size: 0.72rem; font-weight: 600;
+    }
+
+    .cat-orange { background: #fff7ed; color: #c2410c; }
+    .cat-pink   { background: #fdf2f8; color: #a21caf; }
+    .cat-purple { background: #f5f3ff; color: #7c3aed; }
+    .cat-red    { background: #fef2f2; color: #b91c1c; }
+    .cat-gray   { background: #f1f5f9; color: #475569; }
+
+    /* ── ACTION BUTTONS ────────────────────────────────────── */
+    .actions { display: flex; gap: 0.4rem; flex-wrap: nowrap; }
+
+    .btn-sm {
+      padding: 0.3rem 0.65rem; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 600; border: none;
+      cursor: pointer; transition: opacity 0.15s; white-space: nowrap;
+    }
+
+    .btn-approve { background: #dcfce7; color: #166534; }
+    .btn-approve:hover { background: #bbf7d0; }
+    .btn-reject  { background: #fee2e2; color: #991b1b; }
+    .btn-reject:hover  { background: #fecaca; }
+    .btn-view    { background: #eff6ff; color: #1d4ed8; }
+    .btn-view:hover    { background: #dbeafe; }
+    .btn-delete  { background: #f1f5f9; color: #dc2626; }
+    .btn-delete:hover  { background: #fee2e2; }
+    .btn-edit    { background: #f1f5f9; color: #475569; }
+    .btn-edit:hover    { background: #e2e8f0; }
+
+    /* ── FILTER BAR ────────────────────────────────────────── */
+    .filter-row {
+      display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap;
+    }
+
+    .filter-row input, .filter-row select {
+      padding: 0.5rem 0.75rem; border: 1.5px solid #e2e8f0;
+      border-radius: 8px; font-size: 0.85rem; outline: none;
+      background: #f8fafc;
+    }
+
+    .filter-row input:focus, .filter-row select:focus {
+      border-color: #1A3C6E; background: white;
+    }
+
+    .filter-row input { flex: 1; min-width: 200px; }
+
+    /* ── EMPTY STATE ───────────────────────────────────────── */
+    .empty-msg {
+      text-align: center; padding: 3rem; color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .empty-msg .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+    /* ── MODAL ─────────────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 200; display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: white; border-radius: 16px; width: 100%;
+      max-width: 600px; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-header h3 { font-size: 1.05rem; font-weight: 700; color: #1e293b; }
+
+    .modal-close {
+      background: none; border: none; font-size: 1.25rem;
+      cursor: pointer; color: #94a3b8;
+    }
+
+    .modal-close:hover { color: #1e293b; }
+
+    .modal-body { padding: 1.5rem; }
+
+    .detail-row {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 0.5rem; padding: 0.6rem 0;
+      border-bottom: 1px solid #f1f5f9; font-size: 0.875rem;
+    }
+
+    .detail-label { font-weight: 600; color: #64748b; }
+    .detail-value { color: #1e293b; }
+
+    .modal-footer {
+      padding: 1rem 1.5rem; border-top: 1px solid #e2e8f0;
+      display: flex; gap: 0.75rem; flex-wrap: wrap;
+    }
+
+    /* ── EDIT FORM ─────────────────────────────────────────── */
+    .edit-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .edit-form label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      color: #475569; margin-bottom: 0.3rem;
+    }
+
+    .edit-form input, .edit-form select, .edit-form textarea {
+      width: 100%; padding: 0.55rem 0.75rem;
+      border: 1.5px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.875rem; outline: none; font-family: inherit;
+      background: #f8fafc;
+    }
+
+    .edit-form input:focus, .edit-form select:focus, .edit-form textarea:focus {
+      border-color: #1A3C6E; background: white;
+    }
+
+    .edit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    /* ── SETTINGS ──────────────────────────────────────────── */
+    .field-label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: #475569; margin-bottom: 0.4rem;
+    }
+
+    .field-input {
+      width: 100%; padding: 0.6rem 0.75rem;
+      border: 1.5px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.875rem; color: #1e293b; outline: none;
+      background: #f8fafc; margin-bottom: 1rem;
+    }
+
+    .field-input:focus { border-color: #1A3C6E; background: white; }
+
+    .preview-wrap { margin-top: 1rem; border-radius: 8px; overflow: hidden; background: #000; display: none; }
+    .preview-wrap video { width: 100%; max-height: 180px; object-fit: cover; display: block; }
+
+    .btn-row { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+
+    .btn-save {
+      background: #1A3C6E; color: white; border: none;
+      padding: 0.6rem 1.5rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    }
+
+    .btn-save:hover { background: #15305a; }
+
+    .btn-clear {
+      background: white; color: #dc2626; border: 1.5px solid #dc2626;
+      padding: 0.6rem 1.25rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    }
+
+    .btn-clear:hover { background: #fef2f2; }
+
+    .btn-danger {
+      background: #fee2e2; color: #991b1b; border: none;
+      padding: 0.6rem 1.25rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    }
+
+    .btn-danger:hover { background: #fecaca; }
+
+    /* ── TOAST ─────────────────────────────────────────────── */
+    .toast-wrap {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 300;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+
+    .toast {
+      padding: 0.7rem 1.1rem; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: slideIn 0.2s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
+    }
+
+    .toast.success { background: #dcfce7; color: #166534; }
+    .toast.error   { background: #fee2e2; color: #991b1b; }
+    .toast.info    { background: #eff6ff; color: #1d4ed8; }
+
+    /* ── LOGOUT BTN ────────────────────────────────────────── */
+    .btn-logout {
+      background: none; border: 1.5px solid #e2e8f0; color: #64748b;
+      padding: 0.3rem 0.9rem; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    .btn-logout:hover { background: #f1f5f9; }
+
+    /* ── UTILITY ───────────────────────────────────────────── */
+    .hidden { display: none !important; }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .edit-row   { grid-template-columns: 1fr; }
+      .detail-row { grid-template-columns: 110px 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .tab-btn span.tab-label { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       LOGIN SCREEN
+       ════════════════════════════════════════════════════════ -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-logo">BAMUFATE</div>
+      <div class="login-sub">Admin Panel — Witonde</div>
+
+      <label for="adminPass">Admin Password</label>
+      <input type="password" id="adminPass" placeholder="Enter password…"
+        onkeydown="if(event.key==='Enter') doLogin()" />
+
+      <button class="btn-login" onclick="doLogin()">Login</button>
+      <div class="login-error" id="loginError">Incorrect password. Try again.</div>
+      <p style="font-size:0.72rem;color:#cbd5e1;margin-top:1.25rem;">Default: admin1234</p>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       ADMIN PANEL
+       ════════════════════════════════════════════════════════ -->
+  <div id="adminPanel" class="hidden">
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Witonde</a>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">← Public Feed</a>
+          <a href="report.html">Report Form</a>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="admin-wrap">
+
+      <!-- STATS ROW -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-lbl">Total Reports</div>
+        </div>
+        <div class="stat-card pending">
+          <div class="stat-num" id="statPending">0</div>
+          <div class="stat-lbl">Pending Review</div>
+        </div>
+        <div class="stat-card approved">
+          <div class="stat-num" id="statApproved">0</div>
+          <div class="stat-lbl">Approved (Live)</div>
+        </div>
+        <div class="stat-card rejected">
+          <div class="stat-num" id="statRejected">0</div>
+          <div class="stat-lbl">Rejected</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="showTab('pending')" id="tab-btn-pending">
+          ⏳ <span class="tab-label">Pending</span>
+          <span class="badge" id="badgePending">0</span>
+        </button>
+        <button class="tab-btn" onclick="showTab('reports')" id="tab-btn-reports">
+          📋 <span class="tab-label">All Reports</span>
+        </button>
+        <button class="tab-btn" onclick="showTab('settings')" id="tab-btn-settings">
+          ⚙️ <span class="tab-label">Settings</span>
+        </button>
+      </div>
+
+
+      <!-- ── TAB: PENDING ──────────────────────────────────── -->
+      <div class="tab-content active" id="tab-pending">
+        <div class="admin-card">
+          <h2>Pending Reports</h2>
+          <p class="card-sub">Review and approve or reject newly submitted reports before they go live.</p>
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Scammer</th>
+                  <th>Phone</th>
+                  <th>Category</th>
+                  <th>Province</th>
+                  <th>Submitted</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pendingTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-msg hidden" id="pendingEmpty">
+            <div class="empty-icon">📭</div>
+            <p>No pending reports. All caught up!</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ── TAB: ALL REPORTS ──────────────────────────────── -->
+      <div class="tab-content" id="tab-reports">
+        <div class="admin-card">
+          <h2>All Reports</h2>
+          <p class="card-sub">View, edit, or delete all reports across all statuses.</p>
+
+          <div class="filter-row">
+            <input type="text" id="allSearch" placeholder="🔍 Search name, phone…" oninput="renderAllReports()" />
+            <select id="allStatusFilter" onchange="renderAllReports()">
+              <option value="">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <select id="allCatFilter" onchange="renderAllReports()">
+              <option value="">All categories</option>
+              <option value="mobile_money">Mobile Money</option>
+              <option value="romance">Romance Scam</option>
+              <option value="job">Fake Job</option>
+              <option value="land">Land Fraud</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Scammer</th>
+                  <th>Phone</th>
+                  <th>Category</th>
+                  <th>Province</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="allTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-msg hidden" id="allEmpty">
+            <div class="empty-icon">📭</div>
+            <p>No reports found.</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ── TAB: SETTINGS ─────────────────────────────────── -->
+      <div class="tab-content" id="tab-settings">
+
+        <!-- Video settings -->
+        <div class="admin-card">
+          <h2>Feed Header Video</h2>
+          <p class="card-sub">Paste a direct .mp4 URL to display as the feed page header background.</p>
+
+          <label class="field-label" for="videoUrl">Video URL (.mp4)</label>
+          <input type="url" id="videoUrl" class="field-input"
+            placeholder="https://example.com/video.mp4" oninput="onUrlInput()" />
+
+          <div class="preview-wrap" id="previewWrap">
+            <video id="previewVideo" muted autoplay loop playsinline></video>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-save" onclick="saveVideo()">Save Video</button>
+            <button class="btn-clear" onclick="clearVideo()">Remove Video</button>
+          </div>
+        </div>
+
+        <!-- Change password -->
+        <div class="admin-card">
+          <h2>Change Admin Password</h2>
+          <p class="card-sub">Update the password required to access this admin panel.</p>
+
+          <label class="field-label" for="newPass">New Password</label>
+          <input type="password" id="newPass" class="field-input" placeholder="Enter new password…" />
+
+          <label class="field-label" for="confirmPass">Confirm Password</label>
+          <input type="password" id="confirmPass" class="field-input" placeholder="Confirm new password…" />
+
+          <div class="btn-row">
+            <button class="btn-save" onclick="changePassword()">Update Password</button>
+          </div>
+        </div>
+
+        <!-- Seed / Danger -->
+        <div class="admin-card">
+          <h2>Data Management</h2>
+          <p class="card-sub">Manage report data stored in this browser.</p>
+
+          <div class="btn-row">
+            <button class="btn-save" onclick="seedDemoData()">Seed Demo Reports</button>
+            <button class="btn-danger" onclick="clearAllData()">⚠ Clear All Reports</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /admin-wrap -->
+  </div><!-- /adminPanel -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+       VIEW / EDIT MODAL
+       ════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+
+      <div class="modal-header">
+        <h3 id="modalTitle">Report Details</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <!-- View mode -->
+      <div class="modal-body" id="modalViewBody"></div>
+
+      <!-- Edit mode (hidden by default) -->
+      <div class="modal-body hidden" id="modalEditBody">
+        <div class="edit-form" id="editForm">
+          <div class="edit-row">
+            <div>
+              <label>Scammer Name</label>
+              <input type="text" id="editName" />
+            </div>
+            <div>
+              <label>Phone</label>
+              <input type="tel" id="editPhone" />
+            </div>
+          </div>
+          <div class="edit-row">
+            <div>
+              <label>Category</label>
+              <select id="editCategory">
+                <option value="mobile_money">Mobile Money</option>
+                <option value="romance">Romance Scam</option>
+                <option value="job">Fake Job</option>
+                <option value="land">Land Fraud</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Province</label>
+              <select id="editProvince">
+                <option value="Kigali">Kigali</option>
+                <option value="Northern">Northern</option>
+                <option value="Southern">Southern</option>
+                <option value="Eastern">Eastern</option>
+                <option value="Western">Western</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>Description (Kinyarwanda)</label>
+            <textarea id="editDescRw" rows="3"></textarea>
+          </div>
+          <div>
+            <label>Description (English)</label>
+            <textarea id="editDescEn" rows="3"></textarea>
+          </div>
+          <div class="edit-row">
+            <div>
+              <label>Status</label>
+              <select id="editStatus">
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div>
+              <label>Testimonies count</label>
+              <input type="number" id="editTestimonies" min="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       JAVASCRIPT
+       ════════════════════════════════════════════════════════ -->
+  <script>
+  // ── Auth ────────────────────────────────────────────────────
+  const DEFAULT_PASS = 'admin1234';
+
+  function getAdminPass() {
+    return localStorage.getItem('bamufate_admin_pass') || DEFAULT_PASS;
+  }
+
+  function doLogin() {
+    const input = document.getElementById('adminPass').value;
+    if (input === getAdminPass()) {
+      sessionStorage.setItem('admin_authed', '1');
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminPanel').classList.remove('hidden');
+      bootAdmin();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  function doLogout() {
+    sessionStorage.removeItem('admin_authed');
+    location.reload();
+  }
+
+  // Check if already logged in
+  if (sessionStorage.getItem('admin_authed') === '1') {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('adminPanel').classList.remove('hidden');
+  }
+
+
+  // ── Data helpers ─────────────────────────────────────────────
+  function getReports() {
+    try { return JSON.parse(localStorage.getItem('bamufate_reports') || '[]'); }
+    catch { return []; }
+  }
+
+  function saveReports(reports) {
+    localStorage.setItem('bamufate_reports', JSON.stringify(reports));
+  }
+
+  function genId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+
+  // ── Category helpers ─────────────────────────────────────────
+  const CAT = {
+    mobile_money: { label: 'Mobile Money', cls: 'cat-orange' },
+    romance:      { label: 'Romance',      cls: 'cat-pink'   },
+    job:          { label: 'Fake Job',     cls: 'cat-purple' },
+    land:         { label: 'Land Fraud',   cls: 'cat-red'    },
+    other:        { label: 'Other',        cls: 'cat-gray'   },
+  };
+
+  function catPill(cat) {
+    const c = CAT[cat] || CAT.other;
+    return `<span class="cat-pill ${c.cls}">${c.label}</span>`;
+  }
+
+  function statusPill(s) {
+    return `<span class="status-pill status-${s}">${s}</span>`;
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    return new Date(iso).toLocaleDateString('en-RW', {
+      day: 'numeric', month: 'short', year: 'numeric'
+    });
+  }
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+
+  // ── Boot ─────────────────────────────────────────────────────
+  function bootAdmin() {
+    refreshStats();
+    renderPending();
+    renderAllReports();
+    loadVideoSettings();
+  }
+
+  if (sessionStorage.getItem('admin_authed') === '1') bootAdmin();
+
+
+  // ── Stats ────────────────────────────────────────────────────
+  function refreshStats() {
+    const all      = getReports();
+    const pending  = all.filter(r => r.status === 'pending').length;
+    const approved = all.filter(r => r.status === 'approved').length;
+    const rejected = all.filter(r => r.status === 'rejected').length;
+
+    document.getElementById('statTotal').textContent    = all.length;
+    document.getElementById('statPending').textContent  = pending;
+    document.getElementById('statApproved').textContent = approved;
+    document.getElementById('statRejected').textContent = rejected;
+    document.getElementById('badgePending').textContent = pending;
+    document.getElementById('badgePending').style.display = pending ? '' : 'none';
+  }
+
+
+  // ── Tabs ─────────────────────────────────────────────────────
+  function showTab(name) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(`tab-${name}`).classList.add('active');
+    document.getElementById(`tab-btn-${name}`).classList.add('active');
+    if (name === 'reports') renderAllReports();
+  }
+
+
+  // ── Pending table ────────────────────────────────────────────
+  function renderPending() {
+    const pending = getReports().filter(r => r.status === 'pending');
+    const tbody   = document.getElementById('pendingTableBody');
+    const empty   = document.getElementById('pendingEmpty');
+
+    if (pending.length === 0) {
+      tbody.innerHTML = '';
+      empty.classList.remove('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    tbody.innerHTML = pending.map(r => `
+      <tr>
+        <td class="td-name">${esc(r.scammerName || 'Unknown')}</td>
+        <td class="td-phone">${esc(r.phone || '—')}</td>
+        <td>${catPill(r.category)}</td>
+        <td>${esc(r.province || '—')}</td>
+        <td style="font-size:0.78rem;color:#64748b">${fmtDate(r.submittedAt || r.date)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn-sm btn-approve" onclick="approveReport('${r.id}')">✓ Approve</button>
+            <button class="btn-sm btn-reject"  onclick="rejectReport('${r.id}')">✕ Reject</button>
+            <button class="btn-sm btn-view"    onclick="viewReport('${r.id}')">View</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+
+  // ── All reports table ─────────────────────────────────────────
+  function renderAllReports() {
+    const q      = (document.getElementById('allSearch')?.value || '').toLowerCase();
+    const status = document.getElementById('allStatusFilter')?.value || '';
+    const cat    = document.getElementById('allCatFilter')?.value    || '';
+
+    let all = getReports().filter(r => {
+      const text = [r.scammerName, r.phone, r.description, r.descriptionEn]
+        .join(' ').toLowerCase();
+      return (!q      || text.includes(q))
+          && (!status || r.status   === status)
+          && (!cat    || r.category === cat);
+    });
+
+    all.sort((a, b) => new Date(b.submittedAt || b.date) - new Date(a.submittedAt || a.date));
+
+    const tbody = document.getElementById('allTableBody');
+    const empty = document.getElementById('allEmpty');
+
+    if (all.length === 0) {
+      tbody.innerHTML = '';
+      empty.classList.remove('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    tbody.innerHTML = all.map(r => `
+      <tr>
+        <td class="td-name">${esc(r.scammerName || 'Unknown')}</td>
+        <td class="td-phone">${esc(r.phone || '—')}</td>
+        <td>${catPill(r.category)}</td>
+        <td>${esc(r.province || '—')}</td>
+        <td>${statusPill(r.status)}</td>
+        <td style="font-size:0.78rem;color:#64748b">${fmtDate(r.date)}</td>
+        <td>
+          <div class="actions">
+            <button class="btn-sm btn-view"   onclick="viewReport('${r.id}')">View</button>
+            <button class="btn-sm btn-edit"   onclick="editReport('${r.id}')">Edit</button>
+            <button class="btn-sm btn-delete" onclick="deleteReport('${r.id}')">Delete</button>
+            ${r.status !== 'approved' ? `<button class="btn-sm btn-approve" onclick="approveReport('${r.id}')">Approve</button>` : ''}
+            ${r.status !== 'rejected' ? `<button class="btn-sm btn-reject"  onclick="rejectReport('${r.id}')">Reject</button>`  : ''}
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+
+  // ── Actions ───────────────────────────────────────────────────
+  function approveReport(id) {
+    const reports = getReports();
+    const r = reports.find(x => x.id === id);
+    if (!r) return;
+    r.status = 'approved';
+    if (!r.date) r.date = new Date().toISOString().slice(0, 10);
+    saveReports(reports);
+    refreshStats();
+    renderPending();
+    renderAllReports();
+    toast('Report approved — now live in the feed.', 'success');
+    closeModal();
+  }
+
+  function rejectReport(id) {
+    const reports = getReports();
+    const r = reports.find(x => x.id === id);
+    if (!r) return;
+    r.status = 'rejected';
+    saveReports(reports);
+    refreshStats();
+    renderPending();
+    renderAllReports();
+    toast('Report rejected.', 'info');
+    closeModal();
+  }
+
+  function deleteReport(id) {
+    if (!confirm('Delete this report permanently? This cannot be undone.')) return;
+    const reports = getReports().filter(r => r.id !== id);
+    saveReports(reports);
+    refreshStats();
+    renderPending();
+    renderAllReports();
+    toast('Report deleted.', 'info');
+    closeModal();
+  }
+
+
+  // ── Modal ─────────────────────────────────────────────────────
+  let currentModalId = null;
+
+  function viewReport(id) {
+    const r = getReports().find(x => x.id === id);
+    if (!r) return;
+    currentModalId = id;
+
+    document.getElementById('modalTitle').textContent = `Report: ${r.scammerName || 'Unknown'}`;
+    document.getElementById('modalViewBody').classList.remove('hidden');
+    document.getElementById('modalEditBody').classList.add('hidden');
+
+    document.getElementById('modalViewBody').innerHTML = `
+      <div class="detail-row"><span class="detail-label">Scammer name</span><span class="detail-value">${esc(r.scammerName)}</span></div>
+      <div class="detail-row"><span class="detail-label">Phone</span><span class="detail-value">${esc(r.phone)}</span></div>
+      <div class="detail-row"><span class="detail-label">Category</span><span class="detail-value">${catPill(r.category)}</span></div>
+      <div class="detail-row"><span class="detail-label">Province</span><span class="detail-value">${esc(r.province)}</span></div>
+      <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value">${statusPill(r.status)}</span></div>
+      <div class="detail-row"><span class="detail-label">Date</span><span class="detail-value">${fmtDate(r.date)}</span></div>
+      <div class="detail-row"><span class="detail-label">Testimonies</span><span class="detail-value">${r.testimonies ?? 0}</span></div>
+      <div class="detail-row"><span class="detail-label">Description (RW)</span><span class="detail-value">${esc(r.description || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Description (EN)</span><span class="detail-value">${esc(r.descriptionEn || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Reporter name</span><span class="detail-value">${esc(r.reporterName || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Reporter contact</span><span class="detail-value">${esc(r.reporterContact || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Evidence</span><span class="detail-value">${esc(r.evidence || '—')}</span></div>
+      <div class="detail-row"><span class="detail-label">Submitted</span><span class="detail-value">${fmtDate(r.submittedAt)}</span></div>
+    `;
+
+    const footer = document.getElementById('modalFooter');
+    footer.innerHTML = `
+      <button class="btn-sm btn-edit"   onclick="editReport('${id}')">Edit</button>
+      ${r.status !== 'approved' ? `<button class="btn-sm btn-approve" onclick="approveReport('${id}')">✓ Approve</button>` : ''}
+      ${r.status !== 'rejected' ? `<button class="btn-sm btn-reject"  onclick="rejectReport('${id}')">✕ Reject</button>`  : ''}
+      <button class="btn-sm btn-delete" onclick="deleteReport('${id}')">Delete</button>
+    `;
+
+    document.getElementById('modalBackdrop').classList.remove('hidden');
+  }
+
+  function editReport(id) {
+    const r = getReports().find(x => x.id === id);
+    if (!r) return;
+    currentModalId = id;
+
+    document.getElementById('modalTitle').textContent = 'Edit Report';
+    document.getElementById('modalViewBody').classList.add('hidden');
+    document.getElementById('modalEditBody').classList.remove('hidden');
+
+    document.getElementById('editName').value        = r.scammerName || '';
+    document.getElementById('editPhone').value       = r.phone || '';
+    document.getElementById('editCategory').value    = r.category || 'other';
+    document.getElementById('editProvince').value    = r.province || 'Kigali';
+    document.getElementById('editDescRw').value      = r.description || '';
+    document.getElementById('editDescEn').value      = r.descriptionEn || '';
+    document.getElementById('editStatus').value      = r.status || 'pending';
+    document.getElementById('editTestimonies').value = r.testimonies ?? 0;
+
+    document.getElementById('modalFooter').innerHTML = `
+      <button class="btn-sm btn-save btn-approve" onclick="saveEdit()">Save Changes</button>
+      <button class="btn-sm btn-edit" onclick="viewReport('${id}')">Cancel</button>
+    `;
+
+    document.getElementById('modalBackdrop').classList.remove('hidden');
+  }
+
+  function saveEdit() {
+    if (!currentModalId) return;
+    const reports = getReports();
+    const r = reports.find(x => x.id === currentModalId);
+    if (!r) return;
+
+    r.scammerName   = document.getElementById('editName').value.trim();
+    r.phone         = document.getElementById('editPhone').value.trim();
+    r.category      = document.getElementById('editCategory').value;
+    r.province      = document.getElementById('editProvince').value;
+    r.description   = document.getElementById('editDescRw').value.trim();
+    r.descriptionEn = document.getElementById('editDescEn').value.trim();
+    r.status        = document.getElementById('editStatus').value;
+    r.testimonies   = parseInt(document.getElementById('editTestimonies').value) || 0;
+
+    saveReports(reports);
+    refreshStats();
+    renderPending();
+    renderAllReports();
+    toast('Report updated successfully.', 'success');
+    closeModal();
+  }
+
+  function closeModal(e) {
+    if (e && e.target !== document.getElementById('modalBackdrop')) return;
+    document.getElementById('modalBackdrop').classList.add('hidden');
+    currentModalId = null;
+  }
+
+
+  // ── Video settings ────────────────────────────────────────────
+  function loadVideoSettings() {
+    const url = localStorage.getItem('headerVideoUrl') || '';
+    document.getElementById('videoUrl').value = url;
+    if (url) showPreview(url);
+  }
+
+  function onUrlInput() {
+    const url = document.getElementById('videoUrl').value.trim();
+    if (url) showPreview(url); else hidePreview();
+  }
+
+  function showPreview(url) {
+    document.getElementById('previewVideo').src = url;
+    document.getElementById('previewWrap').style.display = 'block';
+  }
+
+  function hidePreview() {
+    document.getElementById('previewVideo').src = '';
+    document.getElementById('previewWrap').style.display = 'none';
+  }
+
+  function saveVideo() {
+    const url = document.getElementById('videoUrl').value.trim();
+    if (!url) { toast('Enter a video URL first.', 'error'); return; }
+    localStorage.setItem('headerVideoUrl', url);
+    toast('Video saved — it will show on the feed page.', 'success');
+  }
+
+  function clearVideo() {
+    localStorage.removeItem('headerVideoUrl');
+    document.getElementById('videoUrl').value = '';
+    hidePreview();
+    toast('Video removed. Default background restored.', 'info');
+  }
+
+
+  // ── Password change ───────────────────────────────────────────
+  function changePassword() {
+    const np = document.getElementById('newPass').value;
+    const cp = document.getElementById('confirmPass').value;
+    if (!np)       { toast('Enter a new password.', 'error'); return; }
+    if (np !== cp) { toast('Passwords do not match.', 'error'); return; }
+    if (np.length < 6) { toast('Password must be at least 6 characters.', 'error'); return; }
+    localStorage.setItem('bamufate_admin_pass', np);
+    document.getElementById('newPass').value    = '';
+    document.getElementById('confirmPass').value = '';
+    toast('Password updated successfully.', 'success');
+  }
+
+
+  // ── Seed demo data ────────────────────────────────────────────
+  function seedDemoData() {
+    if (!confirm('Add 6 demo reports to the database?')) return;
+    const demos = [
+      { scammerName:'Jean Claude M.', phone:'+250 78x xxx xxx', category:'mobile_money', province:'Kigali',   description:'Yanciye amafaranga ya Mobile Money aravuga ko azasubiza akuza, ariko yihise.', descriptionEn:'Took mobile money promising to double it, then disappeared.', testimonies:4 },
+      { scammerName:'Amina K.',       phone:'+250 72x xxx xxx', category:'romance',      province:'Northern', description:'Yahishe ko ari we ariko yari azifuza gusa amafaranga y\'ubuzima.', descriptionEn:'Pretended to be in love, only wanted money for medical bills.', testimonies:2 },
+      { scammerName:'Patrick N.',     phone:'+250 73x xxx xxx', category:'job',          province:'Southern', description:'Yavuze ko afite akazi i Dubai, asaba amafaranga yo gutura, nta kazi kabaye.', descriptionEn:'Advertised fake Dubai jobs, collected fees and vanished.', testimonies:7 },
+      { scammerName:'Diane U.',       phone:'+250 78x xxx xxx', category:'land',         province:'Western',  description:'Yasize ubutaka bw\'umuntu akuza amafaranga yo kugura, nta nyandiko zibonetse.', descriptionEn:'Sold land she did not own, disappeared with the payment.', testimonies:3 },
+      { scammerName:'Eric B.',        phone:'+250 72x xxx xxx', category:'mobile_money', province:'Eastern',  description:'Yasabye inomero ya PIN mu ijwi rya musaza we.', descriptionEn:'Called pretending to be a relative, asked for PIN.', testimonies:1 },
+      { scammerName:'Sandra M.',      phone:'+250 73x xxx xxx', category:'other',        province:'Kigali',   description:'Yasabye amafaranga yo kugura telefoni nziza "hafi ya bure", ntiyagaragaye.', descriptionEn:'Sold "discounted phones", took payment and blocked the buyer.', testimonies:2 },
+    ];
+
+    const existing = getReports();
+    const seeded = demos.map(d => ({
+      ...d, id: genId(), status: 'approved',
+      date: new Date(Date.now() - Math.random() * 30 * 86400000).toISOString().slice(0, 10),
+      submittedAt: new Date().toISOString(),
+      reporterName: '', reporterContact: '', evidence: '',
+    }));
+    saveReports([...existing, ...seeded]);
+    refreshStats(); renderPending(); renderAllReports();
+    toast(`${demos.length} demo reports added.`, 'success');
+  }
+
+
+  // ── Clear all data ────────────────────────────────────────────
+  function clearAllData() {
+    if (!confirm('Delete ALL reports permanently? This cannot be undone.')) return;
+    localStorage.removeItem('bamufate_reports');
+    refreshStats(); renderPending(); renderAllReports();
+    toast('All reports deleted.', 'info');
+  }
+
+
+  // ── Toast ─────────────────────────────────────────────────────
+  function toast(msg, type = 'info') {
+    const wrap = document.getElementById('toastWrap');
+    const el   = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+  </script>
+
+</body>
+</html>

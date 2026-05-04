@@ -13,11 +13,18 @@
   <!-- NAVBAR -->
   <nav>
     <div class="nav-inner">
+      
       <a href="index.html" class="nav-logo">Witonde</a>
 
       <div class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-active" id="navFeed">Amakuru rusange</a>
-        <a href="report.html" id="navReport">Tanga raporo</a>
+        <ul>
+          <li><a href="index.html" class="nav-active" id="navFeed">Amakuru rusange</a></li>
+          <li><a href="report.html" id="navReport">Tanga raporo</a></li>
+          <li><a href="about.html" id="navAbout">Ubuheruka</a></li>
+          <li><a href="contact.html" id="navContact">Twandikire</a></li>
+          <li><a href="admin.html" style="color:#94a3b8;font-size:0.8rem;">Admin</a></li>
+        </ul>
+        
         <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
         <a href="report.html" class="btn-report-nav" id="navReportBtn">Tanga raporo</a>
       </div>
@@ -28,7 +35,9 @@
 
 
   <!-- FEED HEADER -->
-  <div class="feed-header">
+  <div class="feed-header" id="feedHeader">
+    <video class="feed-header-video" id="headerVideo" autoplay muted loop playsinline></video>
+    <div class="feed-header-overlay"></div>
     <div class="feed-header-inner">
       <div>
         <h1 class="feed-title" id="feedTitle">Amakuru rusange</h1>
@@ -85,31 +94,63 @@
 
   <!-- FEED GRID -->
   <main class="feed-main">
-    <div class="feed-grid" id="feedGrid">
+    <aside class="feed-sidebar">
+      <h2 class="sidebar-title" id="sidebarTitle">category</h2>
+      <p class="sidebar-sub" id="sidebarSub">this can you choose the category of scum</p>
+      <ul class="category-list" id="categoryList">
+        <li><button class="category-btn" onclick="filterByCategory('mobile_money')">Mobile Money</button></li>
+        <li><button class="category-btn" onclick="filterByCategory('romance')">Romance Scam</button></li>
+        <li><button class="category-btn" onclick="filterByCategory('job')">Fake Job</button></li>
+        <li><button class="category-btn" onclick="filterByCategory('land')">Land Fraud</button></li>
+        <li><button class="category-btn" onclick="filterByCategory('other')">Other / Ikindi</button></li>
+      </ul>
+    </aside>
+    <div class="feed-content">
+      <div class="feed-grid" id="feedGrid">
 
-      <!-- skeleton cards shown while loading -->
-      <div class="card skeleton"></div>
-      <div class="card skeleton"></div>
-      <div class="card skeleton"></div>
-      <div class="card skeleton"></div>
-      <div class="card skeleton"></div>
-      <div class="card skeleton"></div>
+        <!-- skeleton cards shown while loading -->
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
+        <div class="card skeleton"></div>
 
+      </div>
+
+      <!-- empty state -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">📭</div>
+        <p class="empty-title" id="emptyTitle">Nta raporo zibonetse</p>
+        <p class="empty-sub" id="emptySub">Nta na imwe ihuye n'ipimo wakoze.</p>
+      </div>
+
+      <!-- load more -->
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+        <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">
+          Reba ibindi / Load more
+        </button>
+      </div>
     </div>
 
-    <!-- empty state -->
-    <div class="empty-state hidden" id="emptyState">
-      <div class="empty-icon">📭</div>
-      <p class="empty-title" id="emptyTitle">Nta raporo zibonetse</p>
-      <p class="empty-sub" id="emptySub">Nta na imwe ihuye n'ipimo wakoze.</p>
-    </div>
-
-    <!-- load more -->
-    <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
-      <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">
-        Reba ibindi / Load more
-      </button>
-    </div>
+    <aside class="feed-sidebar-right">
+      <h2 class="sidebar-title">Check a scammer</h2>
+      <p class="sidebar-sub">Enter a name or phone number to look up reports</p>
+      <div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem;">
+        <input
+          type="text"
+          id="scammerCheckInput"
+          style="padding:0.55rem 0.75rem;border:1.5px solid #e2e8f0;border-radius:8px;font-size:0.85rem;outline:none;width:100%;background:#f8fafc;"
+          placeholder="+250 7xx… or name…"
+          onkeydown="if(event.key==='Enter') checkScammer()"
+        />
+        <button
+          onclick="checkScammer()"
+          style="background:#1A3C6E;color:white;border:none;padding:0.55rem;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;width:100%;"
+        >🔍 Check</button>
+      </div>
+      <div id="scammerCheckResult" style="margin-top:0.75rem;"></div>
+    </aside>
   </main>
 
 

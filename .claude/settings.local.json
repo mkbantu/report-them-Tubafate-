@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Force)",
+      "Bash(Select-Object Name, Mode)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\MK\\\\repo\\\\report-them-Tubafate-\" -Recurse -Force -File | Where-Object { $_.Extension -in @\\('.json', '.md', '.txt', '.env', '.gitignore', '.yml', '.yaml'\\) } | Select-Object FullName)"
+    ]
+  }
+}

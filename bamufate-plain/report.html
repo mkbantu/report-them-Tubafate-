@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanga Raporo — Witonde</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/report.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Witonde</a>
+      <div class="nav-links" id="navLinks">
+        <ul>
+          <li><a href="index.html" id="navFeed">Amakuru rusange</a></li>
+          <li><a href="report.html" class="nav-active" id="navReport">Tanga raporo</a></li>
+          <li><a href="about.html">Ubuheruka</a></li>
+          <li><a href="contact.html">Twandikire</a></li>
+        </ul>
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
+        <a href="report.html" class="btn-report-nav nav-active" id="navReportBtn">Tanga raporo</a>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+  </nav>
+
+
+  <!-- PAGE HEADER -->
+  <div class="report-header">
+    <h1>Tanga Raporo</h1>
+    <p>Tanga amakuru y'umunyerere kugirango urinde abandi mu Rwanda</p>
+    <div class="privacy-note">
+      <span>🔒</span>
+      <span>Ubwirasi bwawe bwarinzwe — Your identity is fully protected</span>
+    </div>
+  </div>
+
+
+  <!-- MAIN -->
+  <main class="report-main">
+
+    <!-- FORM -->
+    <form class="report-form" id="reportForm" onsubmit="submitReport(event)">
+
+      <!-- Section 1: Scammer info -->
+      <div class="form-section">
+        <h2>🚨 Amakuru y'Umunyerere — Scammer Information</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="scammerName">Izina ry'umunyerere *</label>
+            <input type="text" id="scammerName" required
+              placeholder="Nk'uko yaribwiraga… / As they introduced themselves…" />
+          </div>
+          <div class="form-group">
+            <label for="scammerPhone">Inomero ya telefoni *</label>
+            <input type="tel" id="scammerPhone" required
+              placeholder="+250 7xx xxx xxx" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Ubwoko bw'ikinyoma *</label>
+            <select id="category" required>
+              <option value="">-- Hitamo ubwoko --</option>
+              <option value="mobile_money">Mobile Money</option>
+              <option value="romance">Romance Scam</option>
+              <option value="job">Fake Job / Akazi k'ibinyoma</option>
+              <option value="land">Land Fraud / Ubutaka</option>
+              <option value="other">Other / Ikindi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="province">Intara / Province *</label>
+            <select id="province" required>
+              <option value="">-- Hitamo intara --</option>
+              <option value="Kigali">Kigali</option>
+              <option value="Northern">Northern / Amajyaruguru</option>
+              <option value="Southern">Southern / Amajyepfo</option>
+              <option value="Eastern">Eastern / Iburasirazuba</option>
+              <option value="Western">Western / Uburengerazuba</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Description -->
+      <div class="form-section">
+        <h2>📝 Inkuru yawe — Your Story</h2>
+
+        <div class="form-group">
+          <label for="descriptionRw">Inkuru mu Kinyarwanda *</label>
+          <textarea id="descriptionRw" required rows="5" maxlength="500"
+            placeholder="Sobanura uko ikinyoma cyabaye, amafaranga yangiwe, ibibaye byose…"></textarea>
+          <span class="char-count" id="charRw">0 / 500</span>
+        </div>
+
+        <div class="form-group">
+          <label for="descriptionEn">Description in English <small style="font-weight:400;color:#94a3b8">(optional)</small></label>
+          <textarea id="descriptionEn" rows="4" maxlength="500"
+            placeholder="Describe what happened, how much was lost, any details…"></textarea>
+          <span class="char-count" id="charEn">0 / 500</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Reporter info -->
+      <div class="form-section">
+        <h2>👤 Amakuru yawe — Your Contact <small style="font-weight:400;font-size:0.8rem;color:#94a3b8">(si ngombwa / optional)</small></h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reporterName">Izina ryawe</label>
+            <input type="text" id="reporterName" placeholder="Bishobora kuguma aho kuri bwite" />
+          </div>
+          <div class="form-group">
+            <label for="reporterPhone">Telefoni / Email</label>
+            <input type="text" id="reporterPhone" placeholder="Kugirango tuzakuvugishe" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="evidence">Ibimenyetso / Evidence</label>
+          <textarea id="evidence" rows="3"
+            placeholder="Transaction IDs, screenshot descriptions, dates, amounts, other details…"></textarea>
+        </div>
+      </div>
+
+      <!-- Agreement -->
+      <div class="form-agree">
+        <input type="checkbox" id="agree" required />
+        <label for="agree">
+          Nemeza ko amakuru natanze ari ukuri kandi ntabwo mpfa gushinja umuntu udafite icyaha.
+          <br><small>I confirm this information is truthful and I am not making a false accusation.</small>
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span id="submitText">Ohereza Raporo / Submit Report</span>
+        <span id="submitSpinner" class="spinner hidden"></span>
+      </button>
+
+    </form>
+
+    <!-- SUCCESS STATE -->
+    <div class="success-state hidden" id="successState">
+      <div class="success-icon">✅</div>
+      <h2>Raporo yoherejwe!</h2>
+      <p>
+        Urakoze. Raporo yawe izasuzumwa n'abakozi bacu mu masaha 24
+        kandi izagaragara kuri rubanda nyamwinshi iyo yemejwe.
+        <br><br>
+        Thank you. Your report will be reviewed by our team within 24 hours
+        and will appear on the public feed once approved.
+      </p>
+      <div class="success-actions">
+        <a href="index.html" class="btn-primary">Reba amakuru / View Feed</a>
+        <button class="btn-secondary" onclick="resetForm()">Tanga indi raporo / Report another</button>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">BAMUFATE</div>
+    <p>Witonde — Protecting Rwanda from scammers, one report at a time.</p>
+    <p class="copyright">© 2026 Bamufate · bamufate.rw</p>
+  </footer>
+
+  <script src="js/report.js"></script>
+</body>
+</html>

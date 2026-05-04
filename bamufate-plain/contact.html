@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twandikire — Witonde</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .contact-header {
+      background: linear-gradient(135deg, #1A3C6E 0%, #15305a 100%);
+      color: white; text-align: center; padding: 3rem 1rem 2.5rem;
+    }
+    .contact-header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .contact-header p  { font-size: 1rem; opacity: 0.85; }
+
+    .contact-main {
+      max-width: 680px; margin: 0 auto; padding: 2rem 1rem 4rem;
+    }
+
+    .contact-card {
+      background: white; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 2rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .contact-card h2 {
+      font-size: 1rem; font-weight: 700; color: #1A3C6E;
+      margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display:block; font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.4rem; }
+    .form-group input, .form-group textarea, .form-group select {
+      width:100%; padding:0.625rem 0.875rem;
+      border:1.5px solid #e2e8f0; border-radius:8px;
+      font-size:0.875rem; color:#1e293b; background:#f8fafc;
+      font-family:inherit; outline:none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color:#1A3C6E; background:white;
+    }
+    .form-group textarea { resize:vertical; min-height:120px; }
+
+    .btn-send {
+      background:#dc2626; color:white; border:none;
+      padding:0.75rem 2rem; border-radius:10px;
+      font-size:0.95rem; font-weight:700; cursor:pointer;
+      width:100%; margin-top:0.5rem;
+    }
+    .btn-send:hover { background:#b91c1c; }
+
+    .success-box {
+      background:#dcfce7; border:1px solid #bbf7d0;
+      border-radius:10px; padding:1.5rem; text-align:center;
+      display:none;
+    }
+    .success-box h3 { color:#166534; margin-bottom:0.5rem; }
+    .success-box p  { color:#15803d; font-size:0.875rem; }
+
+    .info-box {
+      background:#eff6ff; border:1px solid #bfdbfe;
+      border-radius:10px; padding:1.25rem; margin-bottom:1.5rem;
+      font-size:0.85rem; color:#1d4ed8; line-height:1.6;
+    }
+
+    .hidden { display:none !important; }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Witonde</a>
+      <div class="nav-links" id="navLinks">
+        <ul>
+          <li><a href="index.html">Amakuru rusange</a></li>
+          <li><a href="report.html">Tanga raporo</a></li>
+          <li><a href="about.html">Ubuheruka</a></li>
+          <li><a href="contact.html" class="nav-active">Twandikire</a></li>
+        </ul>
+        <button class="lang-btn" onclick="">🌐 English</button>
+        <a href="report.html" class="btn-report-nav">Tanga raporo</a>
+      </div>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </nav>
+
+  <div class="contact-header">
+    <h1>Twandikire / Contact Us</h1>
+    <p>Dufashe buri gihe — We are here to help</p>
+  </div>
+
+  <main class="contact-main">
+
+    <div class="info-box">
+      ℹ️ Niba ufite ikibazo cyerekeye raporo yawe cyangwa ukeneye ubufasha bw'undi muntu, twandikire hano.
+      We respond within 24–48 hours.
+    </div>
+
+    <div class="contact-card">
+      <h2>📬 Tuma ubutumwa / Send a Message</h2>
+
+      <form id="contactForm" onsubmit="sendContact(event)">
+        <div class="form-group">
+          <label for="cName">Izina ryawe / Your name *</label>
+          <input type="text" id="cName" required placeholder="Full name…" />
+        </div>
+        <div class="form-group">
+          <label for="cEmail">Email *</label>
+          <input type="email" id="cEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="cSubject">Icyo kibazo / Subject *</label>
+          <select id="cSubject" required>
+            <option value="">-- Hitamo --</option>
+            <option value="report_issue">Ikibazo ku raporo / Report issue</option>
+            <option value="false_report">Raporo y'ibinyoma / False report claim</option>
+            <option value="update_info">Hindura amakuru / Update information</option>
+            <option value="general">Ibindi / General inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cMessage">Ubutumwa / Message *</label>
+          <textarea id="cMessage" required rows="5" placeholder="Sobanura ikibazo cyawe hano…"></textarea>
+        </div>
+        <button type="submit" class="btn-send">Tuma / Send Message</button>
+      </form>
+
+      <div class="success-box" id="contactSuccess">
+        <h3>✅ Ubutumwa bwakiriwe!</h3>
+        <p>Urakoze! Tuzakusubiza mu masaha 24–48.<br>Thank you — we'll be in touch within 24–48 hours.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-logo">BAMUFATE</div>
+    <p>Witonde — Protecting Rwanda from scammers, one report at a time.</p>
+    <p class="copyright">© 2026 Bamufate · bamufate.rw</p>
+  </footer>
+
+  <script>
+    function sendContact(e) {
+      e.preventDefault();
+      // Save to localStorage for admin review
+      const msg = {
+        id:      Date.now().toString(36),
+        name:    document.getElementById('cName').value.trim(),
+        email:   document.getElementById('cEmail').value.trim(),
+        subject: document.getElementById('cSubject').value,
+        message: document.getElementById('cMessage').value.trim(),
+        sentAt:  new Date().toISOString(),
+      };
+      try {
+        const msgs = JSON.parse(localStorage.getItem('bamufate_messages') || '[]');
+        msgs.push(msg);
+        localStorage.setItem('bamufate_messages', JSON.stringify(msgs));
+      } catch {}
+
+      document.getElementById('contactForm').classList.add('hidden');
+      document.getElementById('contactSuccess').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
