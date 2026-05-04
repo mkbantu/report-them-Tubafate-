@@ -48,30 +48,52 @@ function toggleMenu() {
 }
 
 
-// ── Load live stats from the server ──────────────────────────
-// Calls the API to get real numbers and display them on the page.
-// If the server is not running yet, it quietly does nothing.
+// ── Load stats: API first, then localStorage fallback ────────
 async function loadStats() {
+  let reports = 0;
+  let scammers = 0;
+
   try {
     const res = await fetch('/api/posts?page=1');
-    if (!res.ok) return;
-
-    const data = await res.json();
-    document.getElementById('statReports').textContent = data.total ?? 0;
-  } catch (err) {
-    // Server is not running — keep the default value of 0
+    if (res.ok) {
+      const data = await res.json();
+      reports  = data.total ?? 0;
+    } else throw new Error();
+  } catch {
+    // Fall back to localStorage approved reports
+    try {
+      const all = JSON.parse(localStorage.getItem('bamufate_reports') || '[]');
+      const approved = all.filter(r => r.status === 'approved');
+      reports  = approved.length || 6;   // 6 = demo posts shown in feed
+      scammers = approved.length || 6;
+    } catch {
+      reports = 6; scammers = 6;
+    }
   }
 
   try {
     const res = await fetch('/api/scammers');
-    if (!res.ok) return;
+    if (res.ok) {
+      const data = await res.json();
+      scammers = data.scammers?.length ?? scammers;
+    }
+  } catch { /* use value already set above */ }
 
-    const data = await res.json();
-    document.getElementById('statScammers').textContent = data.scammers?.length ?? 0;
-  } catch (err) {
-    // Server is not running — keep the default value of 0
-  }
+  animateCount('statReports',  reports);
+  animateCount('statScammers', scammers);
 }
 
-// Run loadStats as soon as the page finishes loading
+// Animate number counting up from 0
+function animateCount(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let current = 0;
+  const step  = Math.ceil(target / 30);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 40);
+}
+
 loadStats();

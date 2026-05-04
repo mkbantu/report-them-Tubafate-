@@ -7,6 +7,7 @@
 
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/about.css" />
+  <script src="js/settings.js"></script>
 </head>
 
 <body>
@@ -22,8 +23,13 @@
 
       <!-- Desktop links -->
       <div class="nav-links" id="navLinks">
-        <a href="feed.html" id="navFeed">Amakuru rusange</a>
-        <a href="report.html" id="navReport">Tanga raporo</a>
+        <ul>
+          <li><a href="index.html" id="navFeed">Amakuru rusange</a></li>
+          <li><a href="report.html" id="navReport">Tanga raporo</a></li>
+          <li><a href="about.html" class="nav-active">Ubuheruka</a></li>
+          <li><a href="contact.html">Twandikire</a></li>
+          <li><a href="admin.html" style="color:#94a3b8;font-size:0.8rem;">Admin</a></li>
+        </ul>
         <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 English</button>
         <a href="report.html" class="btn-report-nav" id="navReportBtn">Tanga raporo</a>
       </div>
@@ -47,7 +53,7 @@
     </p>
     <div class="hero-buttons">
       <a href="report.html" class="btn-primary">Tanga raporo / Report a Scammer</a>
-      <a href="feed.html" class="btn-secondary">Reba amakuru / View Feed</a>
+      <a href="index.html" class="btn-secondary">Reba amakuru / View Feed</a>
     </div>
   </section>
 
